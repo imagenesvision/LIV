@@ -163,6 +163,19 @@
         
         <div class="footer-bottom">
             <p>&copy; 2026 LIV. Todos los derechos reservados.</p>
+            <p>Visitas: <span id="contador">...</span></p>
+
+<!-- Registra la visita -->
+<script data-goatcounter="https://livlab.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+
+<!-- Muestra el total -->
+<script>
+  fetch('https://livlab.goatcounter.com/counter/TOTAL.json')
+    .then(respuesta => respuesta.json())
+    .then(datos => document.getElementById('contador').textContent = datos.count)
+    .catch(() => document.getElementById('contador').textContent = '-');
+</script>
         </div>
     </footer>
 
